@@ -19,6 +19,9 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- ST2 Kilroy config `...-261124.xml`, as run for LT081 lineage (plain
+  adaptor and readout hybs now 3 mL slow / 1200 s, washes 3x 2 mL / 300 s).
+
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now
   draw a union boundary (MultiPolygon) instead of failing on `.exterior`.
