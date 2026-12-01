@@ -26,7 +26,10 @@ those lines under a new version heading, bumps `version` in
   undefined valves for 23/24). The 260617 config also referenced undefined
   valves and is no longer picked.
   It also adds `Flow N mL slow` pump commands (0.5 mL/min, beside the
-  normal 1.0 and `fast` 2.0); no protocol uses them yet.
+  normal 1.0 and `fast` 2.0). The adaptor round now follows ST2's
+  timing, with 2 washes instead of 3: hyb and readout hyb 3 mL slow / 1200 s,
+  washes 2x 2 mL / 300 s, image buffer 3 mL slow / 720 s (an `Empty` after
+  each pull). This departs from the colleague's tested protocol.
 
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now

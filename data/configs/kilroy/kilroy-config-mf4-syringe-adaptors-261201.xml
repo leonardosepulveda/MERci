@@ -245,305 +245,259 @@
     
     <protocol name = "Hybridize Readouts">
 		<valve duration = "5">Set AdaptorReadout</valve>
-		<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "240">Flow 1 mL</pump>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Image</valve>
-		<pump duration = "400">Flow 3 mL</pump>
+		<pump duration = "720">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
     </protocol>
     
     <protocol name = "Hybridize 1 Adaptor">
-     	<valve duration = "5">Set Hyb 1</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 1</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
       <protocol name = "Hybridize 2 Adaptor">
-     	<valve duration = "5">Set Hyb 2</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 2</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 3 Adaptor">
-     	<valve duration = "5">Set Hyb 3</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 3</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 4 Adaptor">
-     	<valve duration = "5">Set Hyb 4</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 4</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 5 Adaptor">
-     	<valve duration = "5">Set Hyb 5</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 5</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 6 Adaptor">
-     	<valve duration = "5">Set Hyb 6</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 6</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 7 Adaptor">
-     	<valve duration = "5">Set Hyb 7</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 7</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 8 Adaptor">
-     	<valve duration = "5">Set Hyb 8</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 8</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 9 Adaptor">
-     	<valve duration = "5">Set Hyb 9</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 9</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 10 Adaptor">
-     	<valve duration = "5">Set Hyb 10</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 10</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 11 Adaptor">
-     	<valve duration = "5">Set Hyb 11</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 11</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 12 Adaptor">
-     	<valve duration = "5">Set Hyb 12</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 12</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 13 Adaptor">
-     	<valve duration = "5">Set Hyb 13</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 13</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 14 Adaptor">
-     	<valve duration = "5">Set Hyb 14</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 14</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 15 Adaptor">
-     	<valve duration = "5">Set Hyb 15</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 15</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 16 Adaptor">
-     	<valve duration = "5">Set Hyb 16</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 16</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 17 Adaptor">
-     	<valve duration = "5">Set Hyb 17</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 17</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 18 Adaptor">
-     	<valve duration = "5">Set Hyb 18</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 18</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 19 Adaptor">
-     	<valve duration = "5">Set Hyb 19</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 19</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 20 Adaptor">
-     	<valve duration = "5">Set Hyb 20</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 20</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 21 Adaptor">
-     	<valve duration = "5">Set Hyb 21</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 21</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
      
      <protocol name = "Hybridize 22 Adaptor">
-     	<valve duration = "5">Set Hyb 22</valve>
-    	<pump duration = "400">Flow 2 mL</pump>
-		<pump duration = "20">Empty</pump>
-		<pump duration = "360">Flow 1 mL</pump>
+		<valve duration = "5">Set Hyb 22</valve>
+		<pump duration = "1200">Flow 3 mL slow</pump>
 		<pump duration = "20">Empty</pump>
 		<valve duration = "5">Set Wash</valve>
-		<pump duration = "360">Flow 2 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-		<pump duration = "180">Flow 1 mL</pump>
+		<pump duration = "300">Flow 2 mL</pump>
 		<pump duration = "20">Empty</pump>
-     </protocol>
+    </protocol>
 
 <protocol name = "Prime 1-12 + 4">
     <pump duration = "10">Empty</pump>
