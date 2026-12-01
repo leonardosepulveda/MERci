@@ -19,6 +19,13 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- MF4 Kilroy config `kilroy-config-mf4-syringe-adaptors-261201.xml`, from
+  a colleague's working MERFISH4 protocol (2026-11-23). Its per-hyb readout
+  hyb and image buffer are split into one `Hybridize Readouts` protocol, so
+  Dave recipes resolve as before. MF4 has 22 hyb ports (was 24, with
+  undefined valves for 23/24). The 260617 config also referenced undefined
+  valves and is no longer picked.
+
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now
   draw a union boundary (MultiPolygon) instead of failing on `.exterior`.
