@@ -1,98 +1,120 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <settings>
-  <!-- camera settings -->
-  <camera1>
-
-    <!-- imaging settings -->
-    <exposure_time type="float">0.2</exposure_time>
-
-    <!-- view settings -->
-    <colortable type="string">ramp.ctbl</colortable>
-    <flip_horizontal type="int">0</flip_horizontal>
-    <flip_vertical type="int">0</flip_vertical>
-    <max_intensity type="int">65536</max_intensity>
-    <transpose type="int">0</transpose>
-    <scalemax type="int">2000</scalemax>
-    <scalemin type="int">100</scalemin>
-    <sync type="int">0</sync>
+  <camera1 validate="True">
+    <binning type="string">1x1</binning>
+    <default_max type="int">2000</default_max>
+    <default_min type="int">100</default_min>
+    <defect_correct_mode type="string">OFF</defect_correct_mode>
+    <exposure_time type="float">0.20000637593984964</exposure_time>
+    <extension type="string"/>
+    <flip_horizontal type="boolean">False</flip_horizontal>
+    <flip_vertical type="boolean">True</flip_vertical>
+    <fps type="float">9.999362446665053</fps>
+    <readout_speed type="int">2</readout_speed>
+    <saved type="boolean">True</saved>
+    <subarray_hpos type="int">0</subarray_hpos>
+    <subarray_hsize type="int">2048</subarray_hsize>
+    <subarray_vpos type="int">0</subarray_vpos>
+    <subarray_vsize type="int">2048</subarray_vsize>
+    <transpose type="boolean">True</transpose>
+    <trigger_active type="string">SYNCREADOUT</trigger_active>
+    <trigger_polarity type="string">POSITIVE</trigger_polarity>
+    <trigger_source type="string">INTERNAL</trigger_source>
+    <x_bin type="int">1</x_bin>
+    <x_end type="int">256</x_end>
+    <x_pixels type="int">2048</x_pixels>
+    <x_start type="int">1</x_start>
+    <y_bin type="int">1</y_bin>
+    <y_end type="int">256</y_end>
+    <y_pixels type="int">2048</y_pixels>
+    <y_start type="int">1</y_start>
   </camera1>
-
-  <!-- film settings -->
-  <film>
+  <display00 validate="False">
+    <camera1 validate="True">
+      <center_x type="float">1025.0</center_x>
+      <center_y type="float">1025.0</center_y>
+      <colortable type="string">ramp_sat.ctbl</colortable>
+      <display_max type="int">2000</display_max>
+      <display_min type="int">100</display_min>
+      <initialized type="boolean">True</initialized>
+      <scale type="int">-3</scale>
+      <sync type="int">0</sync>
+    </camera1>
+    <feed_name type="string">camera1</feed_name>
+  </display00>
+  <film validate="False">
     <acq_mode type="string">fixed_length</acq_mode>
-    <auto_increment type="int">1</auto_increment>
-    <auto_shutters type="int">1</auto_shutters>
-    <filename type="string">test</filename> 
+    <auto_increment type="boolean">True</auto_increment>
+    <auto_shutters type="boolean">True</auto_shutters>
+    <extension type="string"/>
+    <filename type="string">movie</filename>
     <filetype type="string">.dax</filetype>
-    <frames type="int">164</frames>
-    <logfile type="string">F:\Data\image_log.txt</logfile>
-    <want_bell type="int">1</want_bell>
+    <frames type="int">37</frames>
+    <want_bell type="boolean">True</want_bell>
   </film>
-  
-  <!-- illumination settings -->
-  <illumination>
-    <default_power type="custom">1.000,0.080,0.05,0.05,0.05</default_power>
-    <shutters type="string">405f2_blkf45_488f39_560f39_650f39_shutter.xml</shutters>
-    <on_off_state type="custom">False,False,False,False,False</on_off_state>
-    <power_buttons type="custom">[[['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.0001]], [['Max', 1.0], ['Low', 0.0001]]]</power_buttons>
-  </illumination>
-  
-  <!-- focus lock settings -->
   <focuslock validate="True">
+    <calibrate validate="True">
+      <deadtime type="int">20</deadtime>
+      <frames_to_pause type="int">2</frames_to_pause>
+      <range type="float">600.0</range>
+      <step_size type="float">10.0</step_size>
+    </calibrate>
+    <find_sum validate="True">
+      <step_size type="float">1.0</step_size>
+    </find_sum>
     <hardware_z_scan validate="True">
-      <z_offsets type="string">    
-         0.0,  0.0,  0.0,  0.0, 
-         1.0,  1.0,  1.0,  1.0, 
-         1.5,  1.5,  1.5,  1.5, 
-         2.0,  2.0,  2.0,  2.0, 
-         2.5,  2.5,  2.5,  2.5, 
-         3.0,  3.0,  3.0,  3.0, 
-         3.5,  3.5,  3.5,  3.5, 
-         4.0,  4.0,  4.0,  4.0, 
-         4.5,  4.5,  4.5,  4.5, 
-         5.0,  5.0,  5.0,  5.0, 
-         5.5,  5.5,  5.5,  5.5, 
-         6.0,  6.0,  6.0,  6.0, 
-         6.5,  6.5,  6.5,  6.5, 
-         7.0,  7.0,  7.0,  7.0, 
-         7.5,  7.5,  7.5,  7.5, 
-         8.0,  8.0,  8.0,  8.0, 
-         8.5,  8.5,  8.5,  8.5, 
-         9.0,  9.0,  9.0,  9.0, 
-         9.5,  9.5,  9.5,  9.5, 
-        10.0, 10.0, 10.0, 10.0, 
-        10.5, 10.5, 10.5, 10.5, 
-        11.0, 11.0, 11.0, 11.0, 
-        11.5, 11.5, 11.5, 11.5, 
-        12.0, 12.0, 12.0, 12.0, 
-        12.5, 12.5, 12.5, 12.5, 
-        13.0, 13.0, 13.0, 13.0, 
-        13.5, 13.5, 13.5, 13.5, 
-        14.0, 14.0, 14.0, 14.0, 
-        14.5, 14.5, 14.5, 14.5, 
-        15.0, 15.0, 15.0, 15.0, 
-        15.5, 15.5, 15.5, 15.5, 
-        16.0, 16.0, 16.0, 16.0, 
-        16.5, 16.5, 16.5, 16.5, 
-        17.0, 17.0, 17.0, 17.0, 
-        17.5, 17.5, 17.5, 17.5, 
-        18.0, 18.0, 18.0, 18.0, 
-        18.5, 18.5, 18.5, 18.5, 
-        19.0, 19.0, 19.0, 19.0, 
-        19.5, 19.5, 19.5, 19.5, 
-        20.0, 20.0, 20.0, 20.0, 
-         0.0,  0.0,  0.0,  0.0
-      </z_offsets>
-
+      <z_offsets type="string">0, 1.0,1.0,1.0, 2.0,2.0,2.0, 3.0,3.0,3.0, 4.0,4.0,4.0, 5.0,5.0,5.0, 6.0,6.0,6.0, 7.0,7.0,7.0, 8.0,8.0,8.0, 9.0,9.0,9.0, 10.0,10.0,10.0, 11.0,11.0,11.0, 12.0,12.0,12.0
+	  </z_offsets>
     </hardware_z_scan>
+    <jump_size type="float">0.1</jump_size>
     <locked validate="True">
-      <buffer_length type="int">3</buffer_length>
+      <buffer_length type="int">5</buffer_length>
       <lock_gain type="float">0.5</lock_gain>
       <lock_gain_max type="float">0.7</lock_gain_max>
       <minimum_sum type="float">-1.0</minimum_sum>
       <offset_threshold type="float">20.0</offset_threshold>
     </locked>
+    <optimal_mode validate="True">
+      <bracket_step type="float">1000.0</bracket_step>
+      <quality_threshold type="float">0.0</quality_threshold>
+      <scan_hold type="int">10</scan_hold>
+      <scan_step type="float">100.0</scan_step>
+    </optimal_mode>
+    <scan validate="True">
+      <minimum_sum type="float">-1.0</minimum_sum>
+      <offset_threshold type="float">100.0</offset_threshold>
+      <scan_range type="float">10.0</scan_range>
+      <scan_step type="float">0.05</scan_step>
+    </scan>
   </focuslock>
-  
-
+  <illumination validate="True">
+    <default_power type="custom">1.000,0.400,0.200,0.000,0.008</default_power>
+    <on_off_state type="custom">False,False,False,False,False</on_off_state>
+    <power_buttons type="custom">[[['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]], [['Max', 1.0], ['Low', 0.1]]]</power_buttons>
+    <shutters type="string">750f12_650f12_560f12_405f1_shutters.xml</shutters>
+  </illumination>
+  <mosaic validate="False">
+    <flip_horizontal type="boolean">False</flip_horizontal>
+    <flip_vertical type="boolean">True</flip_vertical>
+    <obj1 type="custom">60x,0.109,0.0,0.0</obj1>
+    <obj2 type="custom">10x,0.645,0.0,0.0</obj2>
+    <obj3 type="custom">4x,4.0,0.0,0.0</obj3>
+    <objective type="string">obj1</objective>
+    <transpose type="boolean">True</transpose>
+  </mosaic>
+  <progressions validate="True">
+    <pfile_name type="string"/>
+    <use_progressions type="boolean">False</use_progressions>
+  </progressions>
+  <spotcounter validate="True">
+    <scale_bar_len type="float">2000.0</scale_bar_len>
+    <threshold type="int">250</threshold>
+  </spotcounter>
+  <stage validate="True">
+    <large_step_size type="float">25.0</large_step_size>
+    <small_step_size type="float">5.0</small_step_size>
+  </stage>
+  <timing validate="True">
+    <time_base type="string">camera1</time_base>
+  </timing>
 </settings>

@@ -19,6 +19,19 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- MF4 Kilroy config `kilroy-config-mf4-syringe-adaptors-261201.xml`, from
+  a colleague's working MERFISH4 protocol (2026-11-23). Its per-hyb readout
+  hyb and image buffer are split into one `Hybridize Readouts` protocol, so
+  Dave recipes resolve as before. MF4 has 22 hyb ports (was 24, with
+  undefined valves for 23/24). The 260617 config also referenced undefined
+  valves and is no longer picked.
+  It also adds `Flow N mL slow` pump commands (0.5 mL/min, beside the
+  normal 1.0 and `fast` 2.0). The adaptor round now follows ST2's
+  timing, with 2 washes instead of 3: hyb and readout hyb 3 mL slow / 1200 s,
+  washes 2x 2 mL / 300 s, image buffer 3 mL slow / 720 s (an `Empty` after
+  each pull), then `Set Hyb 1` for pressure release, as on ST2. This
+  departs from the colleague's tested protocol.
+
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now
   draw a union boundary (MultiPolygon) instead of failing on `.exterior`.
@@ -58,6 +71,11 @@ those lines under a new version heading, bumps `version` in
   Older frame tables keep the z rule.
 
 ### Changed
+
+- MF4 HAL template `hal-config-mf4.xml` is now a full MF4 HAL save (the
+  colleague's 3-colour settings, `<mirao>` AO section removed): focus-lock
+  `buffer_length` 5, camera `flip_vertical`/`transpose` on, mosaic and
+  focus-scan sections.
 
 - MERlin template: `optimize_iteration.yaml` now writes `area_threshold: 3`
   (was 4), matching `decode.yaml`'s `minimum_area: 3`. Since MERlin 6ed6f4e
