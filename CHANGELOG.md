@@ -32,6 +32,12 @@ those lines under a new version heading, bumps `version` in
   each pull), then `Set Hyb 1` for pressure release, as on ST2. This
   departs from the colleague's tested protocol.
 
+- ST2 Kilroy config `...-261124.xml`, as run for LT081 lineage (plain
+  adaptor and readout hybs now 3 mL slow / 1200 s, washes 3x 2 mL / 300 s).
+  ST2 Kilroy config `...-261201.xml`: 261124 with the readout round's image
+  buffer as one 3 mL slow / 720 s pull (was 2x 2 mL / 360 s). MERci now
+  picks it for ST2.
+
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now
   draw a union boundary (MultiPolygon) instead of failing on `.exterior`.
