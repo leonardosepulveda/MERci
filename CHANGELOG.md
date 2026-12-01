@@ -25,6 +25,8 @@ those lines under a new version heading, bumps `version` in
   Dave recipes resolve as before. MF4 has 22 hyb ports (was 24, with
   undefined valves for 23/24). The 260617 config also referenced undefined
   valves and is no longer picked.
+  It also adds `Flow N mL slow` pump commands (0.5 mL/min, beside the
+  normal 1.0 and `fast` 2.0); no protocol uses them yet.
 
 - 02b `TISSUE_PATH_MODE` parameter (`"legacy"` default, or `"union"`: one
   shared grid and snake over all of a tissue's boundaries). Its plots now

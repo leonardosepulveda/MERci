@@ -180,6 +180,30 @@
 		 <pump_cmd name = "Flow 3 mL fast">
 			<pump_config speed = "2.0" volume="3.0" port_name="Pull"></pump_config>
 		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 0.5 mL slow">
+			<pump_config speed = "0.5" volume="0.5" port_name="Pull"></pump_config>
+		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 1 mL slow">
+			<pump_config speed = "0.5" volume="1.0" port_name="Pull"></pump_config>
+		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 1.5 mL slow">
+			<pump_config speed = "0.5" volume="1.5" port_name="Pull"></pump_config>
+		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 2 mL slow">
+			<pump_config speed = "0.5" volume="2.0" port_name="Pull"></pump_config>
+		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 2.5 mL slow">
+			<pump_config speed = "0.5" volume="2.5" port_name="Pull"></pump_config>
+		 </pump_cmd>
+		 
+		 <pump_cmd name = "Flow 3 mL slow">
+			<pump_config speed = "0.5" volume="3.0" port_name="Pull"></pump_config>
+		 </pump_cmd>
          
   </pump_commands>
 
