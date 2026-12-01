@@ -66,6 +66,11 @@ those lines under a new version heading, bumps `version` in
 
 ### Changed
 
+- MF4 HAL template `hal-config-mf4.xml` is now a full MF4 HAL save (the
+  colleague's 3-colour settings, `<mirao>` AO section removed): focus-lock
+  `buffer_length` 5, camera `flip_vertical`/`transpose` on, mosaic and
+  focus-scan sections.
+
 - MERlin template: `optimize_iteration.yaml` now writes `area_threshold: 3`
   (was 4), matching `decode.yaml`'s `minimum_area: 3`. Since MERlin 6ed6f4e
   both mean "spots of N px or more".
