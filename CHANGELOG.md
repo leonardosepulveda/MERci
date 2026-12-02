@@ -19,6 +19,13 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- MF4 Kilroy config `kilroy-config-mf4-syringe-direct-and-adaptors-261202.xml`:
+  the ST2 261201 protocols (same names and steps) on MF4 valves and pump.
+  Every pull is followed by Empty; no pull is over 3 mL. ST2 med/fast run
+  at MF4 fast (2 mL/min). Strip uses the Strip line, Nuclear Stain Hyb 22;
+  Hyb 23/24 protocols and test protocols are left out. MERci now picks it
+  for MF4 instead of the 261201 one.
+
 - MF4 laser-power entry in `power_by_microscope.yaml` (same values as MF3),
   so pipelines with `microscope: MF4` load.
 
