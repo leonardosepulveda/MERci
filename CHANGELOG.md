@@ -19,6 +19,9 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- MF4 laser-power entry in `power_by_microscope.yaml` (same values as MF3),
+  so pipelines with `microscope: MF4` load.
+
 - MF4 Kilroy config `kilroy-config-mf4-syringe-adaptors-261201.xml`, from
   a colleague's working MERFISH4 protocol (2026-11-23). Its per-hyb readout
   hyb and image buffer are split into one `Hybridize Readouts` protocol, so
