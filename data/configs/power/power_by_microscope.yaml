@@ -19,8 +19,18 @@
 # confirmed tumor_disk is actually ST2 too and that THIS full-power entry
 # is ST2's real setting -- tumor_disk's old attenuated values were simply
 # wrong, not a second real microscope. No MF2 entry: nothing uses it.
+# MF4 uses MF3's values (user, 2026-12-02, first MF4 run BC563).
 
 MF3:
+  power:
+    750: 1.000
+    650: 0.500
+    560: 0.500
+    488: 0.010
+    405: 0.001
+  power_default: 1.0
+
+MF4:
   power:
     750: 1.000
     650: 0.500
