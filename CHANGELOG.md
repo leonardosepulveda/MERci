@@ -19,6 +19,11 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- MF4 mosaic-helper configs in `data/configs/hal/mosaic_helper/`
+  (`hal-config-mf4-{10x,60x}-mosaic-405.xml`, `shutter-config-mf4-405.xml`),
+  modelled on the MF3 ones from MF4's HAL settings. Pixel sizes are MF3's
+  (60x 0.1074, 10x 0.6442; same optics), not 0.109/0.645.
+
 - MF4 laser-power entry in `power_by_microscope.yaml` (same values as MF3),
   so pipelines with `microscope: MF4` load.
 
