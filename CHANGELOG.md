@@ -19,6 +19,11 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- `tumor_epi_2_color` pipeline (MF4): `tumor_epi` with a 2-color
+  (750/650) scheme. Its `round_bit_color_map/tumor_epi_2_color.csv` is
+  `tumor_mf_disk`'s 13 rounds with 750 in place of 560. Bits 1-16 have
+  the colors of BC522's data organization; bits 17-26 are sequential.
+
 - MF4 mosaic-helper configs in `data/configs/hal/mosaic_helper/`
   (`hal-config-mf4-{10x,60x}-mosaic-405.xml`, `shutter-config-mf4-405.xml`),
   modelled on the MF3 ones from MF4's HAL settings. Pixel sizes are MF3's

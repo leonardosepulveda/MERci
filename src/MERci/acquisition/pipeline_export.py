@@ -46,6 +46,7 @@ import yaml
 
 PIPELINES: Dict[str, str] = {
     "tumor_epi":                       "before_imaging/regular",
+    "tumor_epi_2_color":               "before_imaging/regular",
     "tumor_disk":                      "before_imaging/regular",
     "tumor_mf_disk":                   "before_imaging/regular",
     "lineage_tracing_merfish":         "before_imaging/regular",
