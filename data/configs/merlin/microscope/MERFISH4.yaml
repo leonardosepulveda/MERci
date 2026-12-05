@@ -1,6 +1,11 @@
 # MERlin microscope parameters for MERFISH4.
-flip_horizontal: true
-flip_vertical: false
+# Orientation checked 2026-12-04 on a live round-1 405 nm mosaic from MF4:
+# with the old transpose + flip_horizontal every tile was 180 deg off (the
+# tissue edge sat on the wrong side of each edge tile). Rotating the tiles
+# 180 deg made the edge and vessels continuous, so the fix is transpose +
+# flip_vertical, as in MF4's current HAL settings and MERFISH3.
+flip_horizontal: false
+flip_vertical: true
 transpose: true
 microns_per_pixel: 0.109
 image_dimensions: [2048, 2048]
