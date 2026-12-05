@@ -128,6 +128,8 @@ those lines under a new version heading, bumps `version` in
 
 ### Fixed
 
+- MF4 frames are oriented with transpose + flip_vertical (was transpose +
+  flip_horizontal, 180 deg off); round mosaic tiles now line up.
 - Focus-test HAL config (notebook 01, regular and multi_z) had one frame
   too few after the z return stopped adding a blank at the end z: tumor_disk
   got a 1-frame movie for its 2-frame focus test. The blanks are now
