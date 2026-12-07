@@ -10,9 +10,16 @@ exposure, laser power, microscope) or shifted by a camera offset:
 - L = log1p(J / (C_REL * p95(J))): log brightness relative to the FOV's
   bright tissue level.
 - Tissue pixels: L above the FOV's Otsu threshold, and J at least R_BG
-  times the median J of the pixels below it. An empty FOV has only a smooth
-  haze (BC553disk: Otsu classes differ by 1.3x, against 4-18x with nuclei),
-  so it gets no tissue.
+  times the median J of the pixels below it. Both the threshold and that
+  background median come from interior pixels only (EDGE binned px of each
+  frame edge left out): a dark frame-edge strip (BC562_sample_04) otherwise
+  becomes Otsu's background class, and the haze then reads as tissue. The
+  mask itself still covers the whole frame.
+- Empty FOVs: when the median J of the two interior Otsu classes differs by
+  less than MIN_CLASS_RATIO, the FOV has only a smooth haze and gets no
+  tissue. Empty FOVs measure 1.24-1.46x (BC553disk, BC562_sample_04); the
+  lowest FOV with tissue is 1.82x (dense tissue, where Otsu splits bright
+  from dim nuclei).
 
 Features are computed on 288 px (103 µm) windows in 144 px steps, the BC561 G2/G3
 window, with the same names as G2 01's image features.
@@ -27,6 +34,8 @@ WIN, STEP = 288, 144       # window and step, binned px
 C_REL = 0.02
 R_BG = 2.0
 MIN_FG = 0.2               # minimum tissue fraction of a window
+EDGE = 25                  # binned px of each frame edge left out of the mask thresholds
+MIN_CLASS_RATIO = 1.5      # below it the two Otsu classes are haze only: no tissue
 SIG_UM = [0.5, 1, 2, 4, 8]
 RHO_UM = [2, 5, 10]
 BANDS_UM = [(1, 2), (2, 4), (4, 8), (8, 16), (16, 32)]
@@ -48,11 +57,16 @@ def normalize(img, dark, binning):
         a = a[:h, :w].reshape(h // binning, binning, w // binning, binning).mean((1, 3))
     J = np.clip(a, 0, None)
     L = np.log1p(J / (C_REL * max(np.percentile(J, 95), 1e-6)))
+    inn = np.zeros(L.shape, bool)
+    inn[EDGE:-EDGE, EDGE:-EDGE] = True
     try:
-        thr = threshold_otsu(L)
+        thr = threshold_otsu(L[inn])
     except ValueError:             # flat image
         return J, L, np.zeros(L.shape, bool)
-    return J, L, (L > thr) & (J >= R_BG * np.median(J[L <= thr]))
+    bg = max(np.median(J[inn & (L <= thr)]), 1e-6)
+    if np.median(J[inn & (L > thr)]) < MIN_CLASS_RATIO * bg:
+        return J, L, np.zeros(L.shape, bool)    # only haze
+    return J, L, (L > thr) & (J >= R_BG * bg)
 
 
 def window_features(L, fg):
