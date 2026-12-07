@@ -28,7 +28,15 @@ the rest one by one with a throttled redraw.
 and a full PNG write ~3 s. The on-screen preview is downsampled first
 (:func:`MERci.plots.round_mosaic_plots.show_round_mosaic`, < 0.1 s) and
 redrawn every ``live_redraw_min_interval_sec``; the full PNG is rewritten
-only every ``disk_save_min_interval_sec``.
+only every ``disk_save_min_interval_sec``, and only when a tile was placed
+since the last write (a poll that places nothing, e.g. while a movie is
+still being written, redraws the screen but leaves the PNG alone).
+
+**Memory.** The notebook runs for a whole experiment next to the
+acquisition software, so its memory has to stay flat. By design the builder
+holds one uint8 canvas per round and color (about 4 GB for 27 rounds). The
+notebook's polling loop checks :func:`kernel_memory_gb` every poll and
+stops above a limit, so a leak stops the mosaic and not the acquisition.
 
 **Camera orientation.** Every raw frame is oriented with
 ``apply_microscope_orientation`` right after reading, before
@@ -52,6 +60,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
 import pandas as pd
+import psutil
 from skimage.transform import resize as sk_resize
 
 from .common.config import ExperimentConfig
@@ -146,6 +155,16 @@ def stretch_to_uint8(
     the stretch is a per-pixel clip plus a linear map.
     """
     return stretch_tile(resize_tile(frame, target_size), vmin_vmax)
+
+
+def kernel_memory_gb() -> float:
+    """
+    Memory of this process in GB: the private (committed) bytes on Windows,
+    which is what exhausts the machine's virtual memory, and the resident
+    set size elsewhere.
+    """
+    info = psutil.Process().memory_info()
+    return getattr(info, "private", info.rss) / 2**30
 
 
 class LiveRoundMosaicBuilder:
@@ -549,13 +568,15 @@ class LiveRoundMosaicBuilder:
         """
         series = self.metadata.series_for_round(round_id)
         last_redraw = last_disk_save = 0.0
+        unsaved_tiles = False   # a tile was placed since the last full PNG write
 
         def maybe_redraw(force: bool = False) -> None:
-            nonlocal last_redraw, last_disk_save
+            nonlocal last_redraw, last_disk_save, unsaved_tiles
             now = time.time()
             if not (force or (now - last_redraw) >= self.live_redraw_min_interval_sec):
                 return
-            save_full_res = force or (now - last_disk_save) >= self.disk_save_min_interval_sec
+            save_full_res = unsaved_tiles and (
+                force or (now - last_disk_save) >= self.disk_save_min_interval_sec)
             show_round_mosaic(
                 round_id, {c: self.get_canvas(round_id, c) for c in color_frames}, label,
                 mosaic_paths={c: self.mosaic_path(round_id, c) for c in color_frames},
@@ -564,6 +585,7 @@ class LiveRoundMosaicBuilder:
             last_redraw = now
             if save_full_res:
                 last_disk_save = now
+                unsaved_tiles = False
 
         for color_nm, frame_idx in color_frames.items():
             key = (round_id, color_nm)
@@ -578,6 +600,8 @@ class LiveRoundMosaicBuilder:
             pending = [f for f in fov_ids if f not in placed]
 
             def place(fov_id: int, tile: np.ndarray) -> None:
+                nonlocal unsaved_tiles
+                unsaved_tiles = True
                 pixels, shared = self.render_tile(tile, color_nm, ffc_field, vmin_vmax)
                 self.place_tile(round_id, color_nm, fov_id, pixels)
                 if not shared:
