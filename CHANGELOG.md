@@ -98,6 +98,9 @@ those lines under a new version heading, bumps `version` in
 
 ### Changed
 
+- ST2 40X pixel size 0.1463 -> 0.1488 um/px (MERlin `STORM2_40X.yaml`,
+  both ST2 HAL configs' 40x objective): rescaled from the current 60X
+  value, 0.0893 x 5/3. Still a placeholder until measured.
 - `during_imaging/round_mosaics`: `MAX_RUNTIME_MIN` (minutes, 7 days) is
   now `MAX_RUNTIME_DAYS`, default `None` (no time limit). New
   `MAX_KERNEL_MEMORY_GB` (8): the loop stops when the kernel's memory
