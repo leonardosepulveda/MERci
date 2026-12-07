@@ -195,9 +195,12 @@ def resolve_microscope_parameters_filename(microscope: str, objective: Optional[
     *objective*, raising if unknown.
 
     *objective* (e.g. ``"60X"``, ``"40X"``) defaults to that microscope's
-    entry in ``_DEFAULT_MICROSCOPE_PARAMETERS_OBJECTIVE`` (today, every
-    microscope has exactly one) -- omit it to keep prior single-objective-
-    per-scope behaviour unchanged.
+    entry in ``_DEFAULT_MICROSCOPE_PARAMETERS_OBJECTIVE``. Some scopes have
+    more than one objective file (ST2: 60X default, 40X), so pass
+    *objective* to get a non-default one.
+
+    *microscope* is a microscope code (``"ST2"``, ``"MFX"``, ...), not a
+    YAML file name.
     """
     microscope = str(microscope).strip().upper()
     obj = objective.strip().upper() if objective is not None else \
@@ -207,7 +210,8 @@ def resolve_microscope_parameters_filename(microscope: str, objective: Optional[
     except KeyError:
         raise ValueError(
             f"No microscope-parameters mapping for microscope={microscope!r}, "
-            f"objective={obj!r}. Known: {sorted(_MICROSCOPE_PARAMETERS_BY_SCOPE)}"
+            f"objective={obj!r}. microscope must be a code such as 'ST2' or "
+            f"'MFX', not a YAML file name. Known: {sorted(_MICROSCOPE_PARAMETERS_BY_SCOPE)}"
         ) from None
 
 

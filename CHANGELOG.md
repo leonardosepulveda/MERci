@@ -96,6 +96,10 @@ those lines under a new version heading, bumps `version` in
   several bead z) and MERlin's `fiducialFrame` (middle 488 bead frame).
   Older frame tables keep the z rule.
 
+- `load_microscope_orientation(..., objective=None)`: selects the
+  objective's microscope-parameters YAML (e.g. ST2 `"40X"`). Omitted, it
+  uses the scope's default objective as before.
+
 ### Changed
 
 - ST2 40X pixel size 0.1463 -> 0.1488 um/px (MERlin `STORM2_40X.yaml`,

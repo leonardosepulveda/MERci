@@ -162,14 +162,20 @@ def get_fov_geometry(microscope: str, objective: Optional[str] = None) -> FOVGeo
                        image_size_px=width)
 
 
-def load_microscope_orientation(microscope: str, microscope_dir: Path = MICROSCOPE_PARAMETERS_DIR) -> Dict[str, bool]:
+def load_microscope_orientation(
+    microscope:     str,
+    microscope_dir: Path          = MICROSCOPE_PARAMETERS_DIR,
+    objective:      Optional[str] = None,
+) -> Dict[str, bool]:
     """
     A microscope's ``flip_horizontal``/``flip_vertical``/``transpose`` flags
     from its MERlin microscope-parameters YAML
     (:func:`load_microscope_parameters`), ready to pass as ``**kwargs`` to
-    :func:`apply_microscope_orientation`.
+    :func:`apply_microscope_orientation`. *objective* (e.g. ``"40X"``)
+    selects the YAML on a scope with several; ``None`` uses the scope's
+    default objective.
     """
-    params = load_microscope_parameters(microscope, microscope_dir=microscope_dir)
+    params = load_microscope_parameters(microscope, objective, microscope_dir=microscope_dir)
     return {k: bool(params[k]) for k in ("flip_horizontal", "flip_vertical", "transpose")}
 
 
