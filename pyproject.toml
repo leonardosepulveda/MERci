@@ -27,6 +27,7 @@ dependencies = [
     "imageio",
     "imageio-ffmpeg",
     "ipython",
+    "psutil",
 ]
 
 [tool.setuptools.packages.find]

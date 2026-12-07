@@ -26,3 +26,4 @@ dependencies:
     - affine6p
     - imageio
     - imageio-ffmpeg
+    - psutil

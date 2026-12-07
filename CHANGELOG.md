@@ -98,6 +98,12 @@ those lines under a new version heading, bumps `version` in
 
 ### Changed
 
+- `during_imaging/round_mosaics`: `MAX_RUNTIME_MIN` (minutes, 7 days) is
+  now `MAX_RUNTIME_DAYS`, default `None` (no time limit). New
+  `MAX_KERNEL_MEMORY_GB` (8): the loop stops when the kernel's memory
+  (`live_round_mosaic.kernel_memory_gb`) is above it. Idle polls draw the
+  mosaic once and then only update the status text. `psutil` is now a
+  declared dependency.
 - MF4 HAL template `hal-config-mf4.xml` is now a full MF4 HAL save (the
   colleague's 3-colour settings, `<mirao>` AO section removed): focus-lock
   `buffer_length` 5, camera `flip_vertical`/`transpose` on, mosaic and
@@ -128,6 +134,14 @@ those lines under a new version heading, bumps `version` in
 
 ### Fixed
 
+- Live round mosaic (`during_imaging/round_mosaics`): memory leak that
+  took down an acquisition on 2026-12-06 (kernel at 105 GB after 6.85
+  days). `show_round_mosaic` created a figure per redraw, which left 4-5 MB
+  behind per call in a Jupyter kernel. It now keeps one figure per number
+  of colors and updates it.
+- `LiveRoundMosaicBuilder.build_round_mosaic` rewrote the full-size PNGs on
+  every call, also when no tile was placed (every poll while a movie is
+  being written). They are now rewritten only after a new tile.
 - Tissue-quality mask (`tissue_quality.norm_features.normalize`, notebook
   02d): empty FOVs of an acquisition with a dark frame-edge strip
   (BC562_sample_04) read ~97% tissue, so the haze came out 0. Otsu's
