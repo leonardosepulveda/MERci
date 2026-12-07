@@ -128,6 +128,14 @@ those lines under a new version heading, bumps `version` in
 
 ### Fixed
 
+- Tissue-quality mask (`tissue_quality.norm_features.normalize`, notebook
+  02d): empty FOVs of an acquisition with a dark frame-edge strip
+  (BC562_sample_04) read ~97% tissue, so the haze came out 0. Otsu's
+  threshold and the background median now use interior pixels only
+  (`EDGE` = 25 binned px), and a FOV whose two Otsu classes differ by less
+  than `MIN_CLASS_RATIO` = 1.5 gets no tissue. Damaged % changes for some
+  FOVs (BC562: 149 of 1338 by more than 10 points); the model is not
+  retrained.
 - MF4 frames are oriented with transpose + flip_vertical (was transpose +
   flip_horizontal, 180 deg off); round mosaic tiles now line up.
 - Focus-test HAL config (notebook 01, regular and multi_z) had one frame
