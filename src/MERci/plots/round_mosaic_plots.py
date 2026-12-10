@@ -3,12 +3,13 @@
 :mod:`MERci.live_round_mosaic` for the logic that builds the canvases)."""
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
 from typing import Dict
 
 import numpy as np
 from matplotlib.figure import Figure
-from IPython.display import clear_output, display
+from IPython.display import Image as DisplayImage, clear_output, display
 from PIL import Image
 
 
@@ -55,6 +56,12 @@ def show_round_mosaic(
     does not rescale colors, so the image is drawn with fixed 0-255 limits;
     the canvases are already contrast-stretched uint8.
 
+    The figure is shown as PNG bytes (``IPython.display.Image``), not with
+    ``display(fig)``: IPython draws a ``Figure`` as an image only once the
+    inline backend has been loaded, which happens when pyplot first makes a
+    figure. The notebook makes none, so ``display(fig)`` showed only the text
+    ``<Figure size ...>`` (MF4, 2026-12-09).
+
     *save_full_res* controls whether every color's current FULL-RESOLUTION
     canvas also gets (re)written to *mosaic_paths* this call -- also
     expensive at real scale (confirmed directly), so the caller
@@ -78,8 +85,10 @@ def show_round_mosaic(
         im.set_extent((-0.5, preview.shape[1] - 0.5, preview.shape[0] - 0.5, -0.5))
         ax.set_title(f"round {label} — {color_nm:.0f} nm")
     fig.tight_layout()
+    png = BytesIO()
+    fig.savefig(png, format="png")
     clear_output(wait=True)
-    display(fig)
+    display(DisplayImage(data=png.getvalue(), format="png"))
     if save_full_res:
         for color_nm, canvas in canvases.items():
             Image.fromarray(canvas).save(str(mosaic_paths[color_nm]))

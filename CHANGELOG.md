@@ -146,6 +146,11 @@ those lines under a new version heading, bumps `version` in
   days). `show_round_mosaic` created a figure per redraw, which left 4-5 MB
   behind per call in a Jupyter kernel. It now keeps one figure per number
   of colors and updates it.
+- Live round mosaic showed only the text `<Figure size ...>` instead of the
+  image (MF4, 2026-12-09): `display(fig)` of a non-pyplot figure renders
+  only once the inline backend is loaded, and the notebook never loads it.
+  `show_round_mosaic` now displays the figure as PNG bytes. Same one figure
+  kept and updated, so memory use is unchanged.
 - `LiveRoundMosaicBuilder.build_round_mosaic` rewrote the full-size PNGs on
   every call, also when no tile was placed (every poll while a movie is
   being written). They are now rewritten only after a new tile.
