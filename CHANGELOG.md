@@ -159,6 +159,12 @@ those lines under a new version heading, bumps `version` in
   retrained.
 - MF4 frames are oriented with transpose + flip_vertical (was transpose +
   flip_horizontal, 180 deg off); round mosaic tiles now line up.
+- MF4 frames are oriented with transpose + flip_horizontal again
+  (2026-12-09, after the acquisition PC was replaced on 2026-12-07): the
+  overlap correlation of neighbouring FOVs was 0.47 against 0.18 for
+  transpose + flip_vertical. Why it changed is not known (possibly the
+  stage direction). MF4 data taken before 2026-12-07 may need the old
+  setting (transpose + flip_vertical).
 - Focus-test HAL config (notebook 01, regular and multi_z) had one frame
   too few after the z return stopped adding a blank at the end z: tumor_disk
   got a 1-frame movie for its 2-frame focus test. The blanks are now

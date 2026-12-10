@@ -4,8 +4,13 @@
 # tissue edge sat on the wrong side of each edge tile). Rotating the tiles
 # 180 deg made the edge and vessels continuous, so the fix is transpose +
 # flip_vertical, as in MF4's current HAL settings and MERFISH3.
-flip_horizontal: false
-flip_vertical: true
+# Rechecked 2026-12-09 on the focus-test round (405 nm, 707 FOVs) after the
+# acquisition PC was replaced: neighbour overlaps match with transpose +
+# flip_horizontal (median correlation 0.47) and not with transpose +
+# flip_vertical (0.18), i.e. the tiles were 180 deg off again. Why it differs
+# from 12/4 is not established (stage direction on the new PC?).
+flip_horizontal: true
+flip_vertical: false
 transpose: true
 microns_per_pixel: 0.109
 image_dimensions: [2048, 2048]
