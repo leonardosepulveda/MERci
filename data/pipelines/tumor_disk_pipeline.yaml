@@ -72,6 +72,8 @@ merlin:
     # Full task menu (data/configs/merlin/analysis/tasks/), in the order the
     # analysis YAML writes them.
     tasks:
+      # Acquisition QC (raw frames only, for MakeFigures)
+      acquisition_qc:              false
       # Registration between rounds
       fiducial_template:           true    # weak disk beads: subtract the camera pattern
       fiducial_correlation_warp:   true
@@ -89,7 +91,6 @@ merlin:
       generate_adaptive_threshold: false
       adaptive_filter_barcodes:    false
       export_barcodes:             false
-      plot_performance:            false
       slurm_report:                false
       # Mosaic
       create_ffc:                  true
