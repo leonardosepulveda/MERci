@@ -19,6 +19,13 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- Several bead frames per round (`bead_z` as a list) go to both analysis
+  tools. MERlin's `fiducialFrame` lists every `segment == "bead"` 488
+  frame (e.g. `[0, 1, 2]`; needs MERlin at or after 9095724). fishtank's
+  `--reg_z_slice` gets their z-indices (new `fishtank_config.reg_z_slices`,
+  used by `create_fishtank_files`). Both register on the max projection.
+  One bead frame: same files as before.
+
 - `tumor_epi_2_color` pipeline (MF4): `tumor_epi` with a 2-color
   (750/650) scheme. Its `round_bit_color_map/tumor_epi_2_color.csv` is
   `tumor_mf_disk`'s 13 rounds with 750 in place of 560. Bits 1-16 have

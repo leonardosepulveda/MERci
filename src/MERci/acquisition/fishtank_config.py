@@ -253,6 +253,7 @@ _CELLPOSE_MERFISH_DEFAULTS = {
 _DETECT_SPOTS_DEFAULTS = {
     "mem": "75gb", "time": "0-01:20:00", "cpus_per_task": 4,
     "partition": "zhuang,sapphire,shared",
+    # reg_z_slice: int or list (max-projected); see reg_z_slices.
     "common_bits": "r52,r53", "reg_bit": "beads", "reg_z_slice": 0,
     "reg_min_intensity": 10, "filter": "unsharp_mask", "exclude_bits": "empty",
     "filter_args": "sigma=10", "spot_min_sigma": 2, "spot_max_sigma": 10,
@@ -344,6 +345,42 @@ def cellpose_anisotropy(frame_table_path: Path, color: float, microscope: str,
     return float(steps[0]) / get_camera_pixel_size_um(microscope, objective)
 
 
+def reg_z_slices(color_usage_rows: Sequence[Dict[str, str]]) -> List[int]:
+    """
+    ``--reg_z_slice`` for ``fishtank detect-spots``: the z-indices of the
+    ``segment == "bead"`` frames of each ``"beads"`` row's frame table.
+    fishtank registers on their max projection. The ``end`` frame is never
+    included.
+
+    fishtank's z-index is the position of a z value in the order the values
+    first appear in the frame table's non-blank rows (``fishtank.io.read.
+    _read_frame_table``), not a frame number. Raises if the beads rows
+    disagree, since every round must use the same frames. Frame tables
+    without a ``segment`` column give ``[0]``, the old fixed default.
+    """
+    result = None
+    for row in color_usage_rows:
+        for color, tag in row.items():
+            if tag != "beads":
+                continue
+            table = pd.read_csv(row["frames"], index_col=0).dropna(subset=["color"])
+            if "segment" not in table.columns:
+                z_idx = [0]
+            else:
+                z_order = list(dict.fromkeys(table["z"].tolist()))
+                beads = table[(table["color"] == float(color)) & (table["segment"] == "bead")]
+                if beads.empty:
+                    raise ValueError(f"{row['frames']}: no {color} nm 'bead' frames.")
+                z_idx = [z_order.index(z) for z in beads["z"]]
+            if result is not None and z_idx != result:
+                raise ValueError(f"Beads rows disagree on reg z-slices: {result} vs "
+                                 f"{z_idx} ({row['series']}).")
+            result = z_idx
+    if result is None:
+        raise ValueError("No 'beads' row in the color usage rows.")
+    return result
+
+
 def _sbatch_header(job_name: str, mem: str, time: str, output_log: str,
                    partition: str, cpus_per_task: int = 1,
                    gres: Optional[str] = None, array: Optional[str] = None) -> str:
@@ -406,7 +443,7 @@ def _create_detect_spots_script(output_path: Path, params: dict, input_dir: str,
         f"    --color_usage {color_usage} \\\n"
         f"    --common_bits {p['common_bits']} \\\n"
         f"    --reg_bit {p['reg_bit']} \\\n"
-        f"    --reg_z_slice {p['reg_z_slice']} \\\n"
+        f"    --reg_z_slice {' '.join(map(str, np.atleast_1d(p['reg_z_slice'])))} \\\n"
         f"    --reg_min_intensity {p['reg_min_intensity']} \\\n"
         + (f"    --max_drift {p['max_drift']} \\\n" if p["max_drift"] != 100 else "")
         + f"    --ref_series {ref_series} \\\n"
