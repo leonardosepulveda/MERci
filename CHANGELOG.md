@@ -102,6 +102,9 @@ those lines under a new version heading, bumps `version` in
 
 ### Changed
 
+- MF4 60X pixel size 0.109 -> 0.1074 um/px (MERlin `MERFISH4.yaml`):
+  same optics as MF3, so MF3's ruler-slide value. Neighbouring-tile steps
+  of an MF4 sample measured 0.1075-0.1077.
 - ST2 40X pixel size 0.1463 -> 0.1488 um/px (MERlin `STORM2_40X.yaml`,
   both ST2 HAL configs' 40x objective): rescaled from the current 60X
   value, 0.0893 x 5/3. Still a placeholder until measured.
