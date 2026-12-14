@@ -164,7 +164,9 @@ those lines under a new version heading, bumps `version` in
   overlap correlation of neighbouring FOVs was 0.47 against 0.18 for
   transpose + flip_vertical. Why it changed is not known (possibly the
   stage direction). MF4 data taken before 2026-12-07 may need the old
-  setting (transpose + flip_vertical).
+  setting (transpose + flip_vertical). Confirmed 2026-12-13 by template
+  matching of neighbouring DAPI tiles (6 X + 6 Y pairs) of a sample
+  acquired after the PC replacement.
 - Focus-test HAL config (notebook 01, regular and multi_z) had one frame
   too few after the z return stopped adding a blank at the end z: tumor_disk
   got a 1-frame movie for its 2-frame focus test. The blanks are now
