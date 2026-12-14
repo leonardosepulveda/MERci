@@ -37,9 +37,6 @@
         "cpus": 2
     },
     "CellPoseSegmentSAM": {},
-    "CellPoseSegmentSAMFigures": {
-        "mem": 4000
-    },
     "CleanCellBoundaries": {
         "mem": 10000
     },
@@ -131,9 +128,6 @@
     "PartitionBarcodespolyT": {
         "mem": 5000
     },
-    "PlotPerformance": {
-        "mem": 30000
-    },
     "RefineCellDatabases": {
         "mem": 5000
     },
@@ -165,5 +159,9 @@
     "GenerateMosaicTile": {
         "mem": 4000
     },
-    "CombineMosaicTiles": {}
+    "CombineMosaicTiles": {},
+    "MakeFigures": {
+        "mem": 8000,
+        "time": "6:00:00"
+    }
 }

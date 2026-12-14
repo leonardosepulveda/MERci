@@ -19,6 +19,12 @@ those lines under a new version heading, bumps `version` in
 
 ### Added
 
+- `acquisition_qc` MERlin atom (`AcquisitionQC`, MERlin f3fb319): per-frame
+  intensity stats and focus-lock record from the raw data, for MakeFigures'
+  acquisition figures. Its own first task group. On in `tumor_epi`,
+  `tumor_epi_2_color` and `lineage_tracing_merfish`; off in the disk
+  pipelines. Resources: MERlin's own estimate (2 GB, 30 min per fov).
+
 - `tumor_epi_2_color` pipeline (MF4): `tumor_epi` with a 2-color
   (750/650) scheme. Its `round_bit_color_map/tumor_epi_2_color.csv` is
   `tumor_mf_disk`'s 13 rounds with 750 in place of 560. Bits 1-16 have
@@ -105,6 +111,15 @@ those lines under a new version heading, bumps `version` in
 - MF4 60X pixel size 0.109 -> 0.1074 um/px (MERlin `MERFISH4.yaml`):
   same optics as MF3, so MF3's ruler-slide value. Neighbouring-tile steps
   of an MF4 sample measured 0.1075-0.1077.
+- **Breaking**: the `plot_performance` atom is removed (MERlin removed
+  `PlotPerformance` in f3fb319; its `MakeFigures` task, added by MERlin
+  itself, draws those plots). Removed from both recipes, every pipeline's
+  task menu, `_TASK_GROUPS` and `_CROSS_REFS`. A `pipeline.yaml` or recipe
+  that still lists it builds with a warning, and the atom is dropped.
+- Cluster-resource template: `PlotPerformance` and
+  `CellPoseSegmentSAMFigures` removed (no such rules any more).
+  `MakeFigures` 8 GB / 6 h added (LT066, 1138 fovs, all figures: 4 h 03
+  min, 3.3 GB; 2 GB requests ran out of memory).
 - ST2 40X pixel size 0.1463 -> 0.1488 um/px (MERlin `STORM2_40X.yaml`,
   both ST2 HAL configs' 40x objective): rescaled from the current 60X
   value, 0.0893 x 5/3. Still a placeholder until measured.
@@ -200,8 +215,9 @@ those lines under a new version heading, bumps `version` in
   both ST2 HAL configs). 0.1317 assumed a 60/40 ratio; the Olympus 60X and
   Nikon 40X (f = 3.0 / 5.0 mm) give 5/3. Still a placeholder until measured.
 - Cluster-resource template: `CellPoseSegmentSAMDone` renamed to
-  `CellPoseSegmentSAMFigures` (32 GB, 6 h), matching MERlin's new
-  per-task `<Task>Figures` rule that now draws the figures.
+  `CellPoseSegmentSAMFigures` (32 GB, 6 h), for MERlin's per-task
+  `<Task>Figures` rule (since replaced by one `MakeFigures` rule; the
+  entry is removed, see above).
 - Cluster-resource template: `ExportBarcodes` 100 GB -> 32 GB with a 4 h
   limit, `CombineCleanedBoundaries` 100 GB -> 32 GB (MERlin now streams
   ExportBarcodes per fov and fixed CombineCleanedBoundaries' quadratic loops).

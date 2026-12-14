@@ -900,6 +900,7 @@ date +'Finished at %R.'
 # order is dependency-safe: MERlin needs a task declared before any task
 # that loads it by name. A new atom must be added to one group.
 _TASK_GROUPS = (
+    ("Acquisition QC",               ("acquisition_qc",)),
     ("Registration between rounds", ("fiducial_template", "fiducial_correlation_warp")),
     ("Stitching",                    ("register_fov_neighbors", "global_align_least_squares",
                                       "global_align_simple")),
@@ -907,7 +908,7 @@ _TASK_GROUPS = (
     ("Preprocessing",                ("deconvolution_preprocess",)),
     ("Decoding",                     ("optimize_iteration", "decode", "generate_adaptive_threshold",
                                       "adaptive_filter_barcodes", "export_barcodes",
-                                      "plot_performance", "slurm_report")),
+                                      "slurm_report")),
     ("Mosaic",                       ("create_ffc", "generate_mosaic", "combine_mosaic_tiles")),
     ("Segmentation",                 ("cellpose_segment_3d", "cellpose_eval_sam", "cellpose_segment_sam",
                                       "clean_cell_boundaries", "combine_cleaned_boundaries",
@@ -916,6 +917,13 @@ _TASK_GROUPS = (
     ("Sequential signal per cell",   ("smfish_signal", "sum_signal", "export_sum_signals")),
 )
 _ATOM_GROUP = {atom: i for i, (_, atoms) in enumerate(_TASK_GROUPS) for atom in atoms}
+
+# Atoms whose MERlin task no longer exists. Older pipeline.yaml copies may
+# still list them; build_merlin_analysis_parameters drops them with a warning.
+_REMOVED_ATOMS = {
+    "plot_performance": "MERlin removed PlotPerformance (merge f3fb319); "
+                        "MakeFigures, which MERlin adds itself, draws its plots.",
+}
 
 _ALIGN_ATOM_NAMES = ("global_align_simple", "global_align_least_squares")
 _SEGMENT_ATOM_NAMES = ("cellpose_segment_3d", "cellpose_segment_sam")
@@ -951,9 +959,6 @@ _CROSS_REFS: Dict[str, Dict[str, str]] = {
     "adaptive_filter_barcodes":    {"decode_task": "Decode",
                                     "adaptive_task": "GenerateAdaptiveThreshold"},
     "export_barcodes":             {"filter_task": "AdaptiveFilterBarcodes"},
-    "plot_performance":            {"preprocess_task": "DeconvolutionPreprocess",
-                                    "optimize_task": _OPTIMIZE, "decode_task": "Decode",
-                                    "filter_task": "AdaptiveFilterBarcodes"},
     "slurm_report":                {"run_after_task": "ExportBarcodes"},
     "generate_mosaic":             {"warp_task": _WARP,
                                     "preprocess_task": "DeconvolutionPreprocess",
@@ -1043,6 +1048,9 @@ def build_merlin_analysis_parameters(
         recipe = yaml.safe_load(fh) or {}
     n_opt = n_optimize_iterations if n_optimize_iterations is not None else recipe.get("n_optimize_iterations", 1)
     task_names = list(recipe.get("tasks", [])) + list(extra_tasks or [])
+    for name in [n for n in task_names if n in _REMOVED_ATOMS]:
+        print(f"WARNING: dropping atom {name!r}: {_REMOVED_ATOMS[name]}", file=sys.stderr)
+        task_names.remove(name)
     unknown = [n for n in task_names if n not in _ATOM_GROUP]
     if unknown:
         raise ValueError(f"No task group for atom(s) {unknown} -- add them to _TASK_GROUPS.")

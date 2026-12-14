@@ -1,0 +1,4 @@
+# Atomic MERlin task -- see ./README.md for the shared convention (never hardcode structural cross-references here).
+# Optional parameter frame_table_path: folder of the frame tables (default: metadata/ beside the raw data).
+task: AcquisitionQC
+module: merlin.analysis.acquisitionqc
