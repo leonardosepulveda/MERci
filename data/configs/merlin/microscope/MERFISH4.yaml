@@ -17,5 +17,7 @@
 flip_horizontal: true
 flip_vertical: false
 transpose: true
-microns_per_pixel: 0.109
+# Same optics as MF3, so MF3's ruler-slide 60X value (2026-12-02; was 0.109).
+# Neighbouring-tile steps of an MF4 sample gave 0.1075-0.1077 (2026-12-13).
+microns_per_pixel: 0.1074
 image_dimensions: [2048, 2048]
